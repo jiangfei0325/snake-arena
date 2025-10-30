@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="status-bar">
+      <div class="status-group">
+        <span class="label">分数</span>
+        <span id="current-score" class="value">0</span>
+      </div>
+      <div class="status-group">
+        <span class="label">最高分</span>
+        <span id="best-score" class="value">0</span>
+      </div>
+      <div class="status-group">
+        <label for="speed-select" class="label">速度</label>
+        <select id="speed-select" class="control-select">
+          <option value="slow">慢</option>
+          <option value="normal" selected>中</option>
+          <option value="fast">快</option>
+        </select>
+      </div>
+      <div class="status-group">
+        <label class="toggle">
+          <input type="checkbox" id="audio-toggle" checked />
+          <span>音效</span>
+        </label>
+      </div>
+    </header>
+    <main class="content">
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="640" height="480" aria-label="Snake Game"></canvas>
+        <div id="overlay-message" class="overlay" aria-live="polite"></div>
+      </div>
+      <div class="buttons">
+        <button id="start-pause-btn" type="button" class="primary">开始游戏</button>
+        <button id="restart-btn" type="button">重新开始</button>
+      </div>
+      <section class="instructions">
+        <h2>玩法说明</h2>
+        <ul>
+          <li>使用方向键或 WASD 控制蛇移动，禁止立即反向。</li>
+          <li>P 键或“开始/暂停”按钮可暂停/继续；“重新开始”将重置分数。</li>
+          <li>吃到食物加 10 分并增长身体，撞墙或自撞游戏结束。</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
